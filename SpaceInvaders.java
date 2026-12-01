@@ -5,42 +5,42 @@ public class SpaceInvaders {
 
     
     public static void main(String[] args) {
-        String[][] gameBoard = new String[12][12];
+        String[][] gameBoard = new String[22][22];
 
         // create top border
-        for (int col = 0; col < 12; col++) {
-            gameBoard[0][col] = "--";
+        for (int col = 0; col < gameBoard[0].length; col++) {
+            gameBoard[0][col] = "___";
         }
 
         // add left border 
-        for (int row = 0; row < 11; row++) {
+        for (int row = 1; row < gameBoard.length-1; row++) {
             gameBoard[row][0] = "|";
         }
 
         // add right border 
-        for (int row = 0; row < 11; row++) {
-            gameBoard[row][11] = "|";
+        for (int row = 0; row < gameBoard.length-1; row++) {
+            gameBoard[row][gameBoard.length-1] = "|";
         }
 
         // add base of game board for the spaceship
-        for (int col = 0; col < 12; col++) {
-            gameBoard[11][col] = "  ";
+        for (int col = 0; col < gameBoard[gameBoard.length-1].length; col++) {
+            gameBoard[gameBoard.length-1][col] = "   ";
         }
 
         // fill game board with spaces
-        for (int row = 1; row <= 10; row++) {
-            for (int col = 1; col < 11; col++) {
-                gameBoard[row][col] = "  ";
+        for (int row = 1; row < gameBoard.length-1; row++) {
+            for (int col = 1; col < gameBoard[row].length-1; col++) {
+                gameBoard[row][col] = "   ";
             }
         }
 
         // place the space ship
         int spaceShipLocation = 6;
-        gameBoard[11][spaceShipLocation] = "/\\";
+        gameBoard[gameBoard.length-1][spaceShipLocation] = "/\\";
 
         // place the aliens
-        for (int row = 1; row <= 8; row++) {
-            gameBoard[row][(int) ((Math.random() * 10) + 1)] = ":(";
+        for (int row = 1; row <= 18; row++) {
+            gameBoard[row][(int) ((Math.random() * 20) + 1)] = "):(";
         }
 
         printGameBoard(gameBoard);
@@ -76,6 +76,11 @@ public class SpaceInvaders {
                         break;
                     }
                 }
+            }
+
+            // turn the game off 
+            if (command.equals("q")) {
+                break;
             }
 
         }
